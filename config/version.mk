@@ -14,7 +14,5 @@ PRODUCT_PRODUCT_PROPERTIES += \
     net.shinkai.version=$(SHINKAI_VERSION_PROP)
 
 # Updater
-ifeq ($(IS_OFFICIAL),true)
     PRODUCT_PRODUCT_PROPERTIES += \
-        net.pixelos.build_type=ci
-endif
+        net.shinkai.build_type=ci
