@@ -5,6 +5,9 @@ SHINKAI_PLATFORM_VERSION := heptakaideka
 SHINKAI_VERSION := $(SHINKAI_BUILD)-$(SHINKAI_PLATFORM_VERSION)-$(SHINKAI_BUILD_DATE)
 SHINKAI_VERSION_PROP := seventeen
 
+# Additional Flags
+PERF_ANIM_OVERRIDE ?= false
+
 # Shinkai Platform Version
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.shinkai.build.date=$(SHINKAI_BUILD_DATE) \
@@ -16,3 +19,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # Updater
     PRODUCT_PRODUCT_PROPERTIES += \
         net.shinkai.build_type=ci
+
+# Anim Override
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.activity_anim_perf_override=$(PERF_ANIM_OVERRIDE)
