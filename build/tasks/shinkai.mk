@@ -16,14 +16,14 @@
 # -----------------------------------------------------------------
 # Shinkai OTA update package
 
-CUSTOM_TARGET_PACKAGE := $(PRODUCT_OUT)/Shinkai-Project_$(CUSTOM_VERSION).zip
+SHINKAI_TARGET_PACKAGE := $(PRODUCT_OUT)/Shinkai-Project_$(SHINKAI_VERSION).zip
 
 MD5 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/md5sum
 
-$(CUSTOM_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
-	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(CUSTOM_TARGET_PACKAGE)
-	$(hide) $(MD5) $(CUSTOM_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(CUSTOM_TARGET_PACKAGE).md5sum
-	@echo "Package Complete: $(CUSTOM_TARGET_PACKAGE)" >&2
+$(SHINKAI_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
+	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(SHINKAI_TARGET_PACKAGE)
+	$(hide) $(MD5) $(SHINKAI_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(SHINKAI_TARGET_PACKAGE).md5sum
+	@echo "Package Complete: $(SHINKAI_TARGET_PACKAGE)" >&2
 
 .PHONY: shinkai
-shinkai: $(CUSTOM_TARGET_PACKAGE) $(DEFAULT_GOAL)
+shinkai: $(SHINKAI_TARGET_PACKAGE) $(DEFAULT_GOAL)

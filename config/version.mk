@@ -1,17 +1,17 @@
-CUSTOM_BUILD_DATE := $(shell date -u +%Y%m%d-%H%M)
+SHINKAI_BUILD_DATE := $(shell date -u +%Y%m%d-%H%M)
 
-CUSTOM_PLATFORM_VERSION := heptakaideka
+SHINKAI_PLATFORM_VERSION := heptakaideka
 
-CUSTOM_VERSION := $(CUSTOM_BUILD)-$(CUSTOM_PLATFORM_VERSION)-$(CUSTOM_BUILD_DATE)
-CUSTOM_VERSION_PROP := seventeen
+SHINKAI_VERSION := $(SHINKAI_BUILD)-$(SHINKAI_PLATFORM_VERSION)-$(SHINKAI_BUILD_DATE)
+SHINKAI_VERSION_PROP := seventeen
 
-# PixelOS Platform Version
+# Shinkai Platform Version
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.custom.build.date=$(CUSTOM_BUILD_DATE) \
+    ro.shinkai.build.date=$(SHINKAI_BUILD_DATE) \
     ro.custom.device=$(CUSTOM_BUILD) \
-    ro.custom.version=Shinkai_$(CUSTOM_VERSION) \
     ro.shinkai.maintainer=$(SHINKAI_MAINTAINER) \
-    net.pixelos.version=$(CUSTOM_VERSION_PROP)
+    ro.shinkai.version=$(SHINKAI_PLATFORM_VERSION)-$(CUSTOM_BUILD)-$(SHINKAI_BUILD_DATE)
+    net.shinkai.version=$(SHINKAI_VERSION_PROP)
 
 # Updater
 ifeq ($(IS_OFFICIAL),true)
