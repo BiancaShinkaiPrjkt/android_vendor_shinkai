@@ -10,6 +10,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.custom.build.date=$(CUSTOM_BUILD_DATE) \
     ro.custom.device=$(CUSTOM_BUILD) \
     ro.custom.version=PixelOS_$(CUSTOM_VERSION) \
+    ro.shinkai.maintainer=$(SHINKAI_MAINTAINER) \
     net.pixelos.version=$(CUSTOM_VERSION_PROP)
 
 # Updater
