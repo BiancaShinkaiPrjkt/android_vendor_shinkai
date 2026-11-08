@@ -111,3 +111,6 @@ include vendor/custom/config/ota.mk
 
 # Version
 include vendor/custom/config/version.mk
+
+# AppLock & Sandbox
+PRODUCT_PACKAGES +=     AppLocker     AxSandbox
