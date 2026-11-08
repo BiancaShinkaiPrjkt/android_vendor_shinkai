@@ -119,3 +119,19 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     AppLocker
+
+# BuildFingerprint override to fix Google Messages RCS and Google Wallet
+# Applies to all devices except mainline Pixel targets
+TARGET_ENABLE_FP_OVERRIDE ?= true
+ifeq ($(TARGET_ENABLE_FP_OVERRIDE),true)
+ifeq ($(filter $(or $(CUSTOM_BUILD),$(TARGET_DEVICE)), \
+    cheetah panther lynx \
+    husky shiba akita felix tangorpro \
+    tokay caiman komodo comet tegu \
+    mustang blazer frankel rango \
+    stallion yogi kodiak grizzly cubs \
+    ),)
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildFingerprint=google/bluejay_beta/bluejay:CANARY/ZP11.260918.007/16484274:user/release-keys
+endif
+endif
