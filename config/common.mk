@@ -113,4 +113,9 @@ include vendor/custom/config/ota.mk
 include vendor/custom/config/version.mk
 
 # AppLock & Sandbox
-PRODUCT_PACKAGES +=     AppLocker     AxSandbox
+PRODUCT_PACKAGES += \
+    AppLocker \
+    AxSandbox
+
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    AppLocker
