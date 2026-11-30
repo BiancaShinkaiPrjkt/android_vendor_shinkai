@@ -16,14 +16,14 @@
 # -----------------------------------------------------------------
 # Shinkai OTA update package
 
-SHINKAI_TARGET_PACKAGE := $(PRODUCT_OUT)/Shinkai-Project_$(SHINKAI_VERSION).zip
+SHINKAI_TARGET_PACKAGE := $(PRODUCT_OUT)/BiancaProject_$(SHINKAI_VERSION).zip
 
 MD5 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/md5sum
 
 $(SHINKAI_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
 	$(hide) mv -f $(INTERNAL_OTA_PACKAGE_TARGET) $(SHINKAI_TARGET_PACKAGE)
 	$(hide) $(MD5) $(SHINKAI_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(SHINKAI_TARGET_PACKAGE).md5sum
-	$(hide) ./vendor/custom/build/tools/createjson.py $(TARGET_DEVICE) $(PRODUCT_OUT) Shinkai-Project_$(SHINKAI_VERSION).zip $(TARGET_BUILD_VARIANT)
+	$(hide) ./vendor/custom/build/tools/createjson.py $(TARGET_DEVICE) $(PRODUCT_OUT) BiancaProject_$(SHINKAI_VERSION).zip $(TARGET_BUILD_VARIANT)
 	$(hide) rm -rf $(call intermediates-dir-for,PACKAGING,target_files)
 	@echo "Package Complete: $(SHINKAI_TARGET_PACKAGE)" >&2
 
