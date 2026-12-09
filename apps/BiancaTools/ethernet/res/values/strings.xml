@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Bianca Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_title">Bianca Ethernet</string>
+    <string name="ethernet_title">Ethernet</string>
+    <string name="ethernet_summary">Switch USB-C RJ45 Ethernet between DHCP and Static IP</string>
+    <string name="ethernet_enable_title">Enable Ethernet</string>
+    <string name="ethernet_enable_summary">Allow network connections over USB-C to RJ45 adapters</string>
+    <string name="ethernet_not_supported">Ethernet service is not available on this device or ROM.</string>
+    <string name="ethernet_status_title">Connection status</string>
+    <string name="ethernet_status_connected">Connected</string>
+    <string name="ethernet_status_link_down">Cable disconnected (Link down)</string>
+    <string name="ethernet_status_not_detected">No USB-C Ethernet adapter detected</string>
+    <string name="ethernet_plug_hint">Plug a USB-C to RJ45 Ethernet adapter into your device. This screen updates automatically when an interface is detected.</string>
+    <string name="ethernet_interface_label">Interface</string>
+    <string name="ethernet_ip_mode_label">IP mode</string>
+    <string name="ethernet_ipv4_label">IPv4 address</string>
+    <string name="ethernet_ipv6_label">IPv6 address</string>
+    <string name="ethernet_gateway_label">Gateway</string>
+    <string name="ethernet_dns_label">DNS servers</string>
+    <string name="ethernet_not_assigned">Not assigned</string>
+    <string name="ethernet_config_title">IP configuration</string>
+    <string name="ethernet_config_summary">Choose automatic DHCP or configure a manual Static IPv4 address</string>
+    <string name="ethernet_mode_dhcp">DHCP</string>
+    <string name="ethernet_mode_static">Static IP</string>
+    <string name="ethernet_fill_from_current">Use current IP</string>
+    <string name="ethernet_field_ip">IPv4 address</string>
+    <string name="ethernet_field_ip_hint">e.g. 192.168.1.100</string>
+    <string name="ethernet_field_prefix">Prefix length or subnet mask</string>
+    <string name="ethernet_field_prefix_hint">e.g. 24 or 255.255.255.0</string>
+    <string name="ethernet_prefix_preview">/%1$d (%2$s)</string>
+    <string name="ethernet_field_gateway">Gateway (optional)</string>
+    <string name="ethernet_field_gateway_hint">e.g. 192.168.1.1</string>
+    <string name="ethernet_field_dns1">DNS 1 (optional)</string>
+    <string name="ethernet_field_dns1_hint">e.g. 8.8.8.8</string>
+    <string name="ethernet_field_dns2">DNS 2 (optional)</string>
+    <string name="ethernet_field_dns2_hint">e.g. 1.1.1.1</string>
+    <string name="ethernet_apply_static">Apply Static IP</string>
+    <string name="ethernet_applying">Applying…</string>
+    <string name="ethernet_switched_dhcp">Switched %1$s to DHCP</string>
+    <string name="ethernet_switched_static">Applied Static IP to %1$s</string>
+    <string name="ethernet_apply_failed">Failed to update %1$s: %2$s</string>
+    <string name="ethernet_no_current_lease">No active IPv4 lease available to copy</string>
+    <string name="ethernet_tethering_notice">This interface is currently in tethering (server) mode. Disable Ethernet tethering to configure DHCP or Static IP.</string>
+    <string name="ethernet_err_invalid_ip">Enter a valid IPv4 address (e.g. 192.168.1.100)</string>
+    <string name="ethernet_err_invalid_prefix">Enter a prefix length (1–32) or valid subnet mask (e.g. 255.255.255.0)</string>
+    <string name="ethernet_err_invalid_gateway">Enter a valid IPv4 gateway address</string>
+    <string name="ethernet_err_invalid_dns1">Enter a valid IPv4 DNS 1 address</string>
+    <string name="ethernet_err_invalid_dns2">Enter a valid IPv4 DNS 2 address</string>
+    <string name="ethernet_diag_title">Network diagnostics</string>
+    <string name="ethernet_diag_summary">Test connectivity with Ping or Traceroute to gateway or any host</string>
+    <string name="ethernet_diag_target_label">Target host or IP</string>
+    <string name="ethernet_diag_target_hint">e.g. 192.168.1.1 or 8.8.8.8</string>
+    <string name="ethernet_diag_chip_gateway">Gateway (%1$s)</string>
+    <string name="ethernet_diag_ping">Ping</string>
+    <string name="ethernet_diag_traceroute">Traceroute</string>
+    <string name="ethernet_diag_stop">Stop</string>
+    <string name="ethernet_diag_copy">Copy</string>
+    <string name="ethernet_diag_clear">Clear</string>
+    <string name="ethernet_diag_copied">Diagnostic output copied</string>
+    <string name="ethernet_diag_err_invalid_target">Enter a valid IP address or hostname</string>
+    <string name="ethernet_diag_running_ping">Pinging %1$s…</string>
+    <string name="ethernet_diag_running_trace">Tracing route to %1$s…</string>
+    <string name="ethernet_diag_stopped">Stopped.</string>
+</resources>

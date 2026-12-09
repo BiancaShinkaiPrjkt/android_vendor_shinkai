@@ -135,3 +135,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=google/bluejay_beta/bluejay:CANARY/ZP11.260918.007/16484274:user/release-keys
 endif
 endif
+
+# BiancaTools
+PRODUCT_PACKAGES += \
+    BiancaEthernet
