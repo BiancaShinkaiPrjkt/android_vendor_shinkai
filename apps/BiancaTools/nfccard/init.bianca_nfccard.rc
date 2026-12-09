@@ -1,0 +1,16 @@
+#
+# SPDX-FileCopyrightText: 2026 Bianca Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Write NXP NFC transit override config when triggered by BiancaNfcCard.
+# Runs in core init (/system_ext/etc/init/) so no vendor-specific SELinux type
+# is required and /data/vendor/nfc/libnfc-nxpTransit.conf gets proper nfc:nfc
+# ownership and SELinux context.
+on property:sys.bianca.nfc_uid_apply=*
+    mkdir /data/vendor/nfc 0770 nfc nfc
+    write /data/vendor/nfc/libnfc-nxpTransit.conf "# req=${sys.bianca.nfc_uid_apply}"\n"NXP_RF_CONF_BLK_30={ ${sys.bianca.nfc_uid_cmd} }"\n
+    chown nfc nfc /data/vendor/nfc/libnfc-nxpTransit.conf
+    chmod 0660 /data/vendor/nfc/libnfc-nxpTransit.conf
+    restorecon /data/vendor/nfc/libnfc-nxpTransit.conf
+    setprop sys.bianca.nfc_uid_applied ${sys.bianca.nfc_uid_apply}

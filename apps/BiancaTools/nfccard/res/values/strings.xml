@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Bianca Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_title">Bianca NFC Access Card</string>
+    <string name="nfccard_title">NFC Access Card</string>
+    <string name="nfccard_summary">Emulate unencrypted 13.56 MHz NFC access card UIDs</string>
+    <string name="nfccard_status_title">Active emulation</string>
+    <string name="nfccard_status_active">Emulating card</string>
+    <string name="nfccard_status_applying">Updating NFC controller…</string>
+    <string name="nfccard_status_default">Default mode (Random UID)</string>
+    <string name="nfccard_status_default_summary">Your phone uses standard random NFC UID for privacy and contactless payments.</string>
+    <string name="nfccard_badge_active">Active</string>
+    <string name="nfccard_restore_default">Restore default UID</string>
+    <string name="nfccard_reapply">Re-apply</string>
+    <string name="nfccard_enable_nfc">Enable NFC</string>
+    <string name="nfccard_nfc_disabled_title">NFC is turned off</string>
+    <string name="nfccard_nfc_disabled_summary">Enable NFC to scan physical cards or emulate a saved access card.</string>
+    <string name="nfccard_not_supported">NFC hardware is not available on this device.</string>
+    <string name="nfccard_saved_title">Saved cards</string>
+    <string name="nfccard_saved_summary">Tap a card to emulate its static 13.56 MHz UID on your NXP NFC controller</string>
+    <string name="nfccard_scan_button">Scan card</string>
+    <string name="nfccard_add_manual_button">Add manual</string>
+    <string name="nfccard_empty_title">No access cards saved yet</string>
+    <string name="nfccard_empty_hint">Tap Scan card and hold your unencrypted 13.56 MHz door card against the back of your phone to add it.</string>
+    <string name="nfccard_bytes_format">%1$d-byte UID</string>
+    <string name="nfccard_activate">Activate</string>
+    <string name="nfccard_edit">Edit</string>
+    <string name="nfccard_delete">Delete</string>
+    <string name="nfccard_cancel">Cancel</string>
+    <string name="nfccard_save">Save</string>
+    <string name="nfccard_save_and_activate">Save &amp; activate</string>
+    <string name="nfccard_manual_dialog_title">Add card manually</string>
+    <string name="nfccard_edit_dialog_title">Edit card</string>
+    <string name="nfccard_delete_dialog_title">Delete card</string>
+    <string name="nfccard_delete_dialog_message">Delete %1$s (%2$s)?</string>
+    <string name="nfccard_scan_dialog_title">Scan NFC access card</string>
+    <string name="nfccard_scan_waiting">Hold your 13.56 MHz card against the back of your phone…</string>
+    <string name="nfccard_scan_detected">Card detected!</string>
+    <string name="nfccard_scan_rescan">Scan again</string>
+    <string name="nfccard_scan_unsupported_uid">Unsupported UID length. Only 4, 7, or 10-byte ISO 14443-A UIDs are supported.</string>
+    <string name="nfccard_scan_random_uid_warning">Warning: UID starts with 08, which is typically a dynamic/random UID and may not stay constant.</string>
+    <string name="nfccard_field_name">Card name</string>
+    <string name="nfccard_field_name_hint">e.g. Office Door, Elevator</string>
+    <string name="nfccard_field_uid">UID (Hex)</string>
+    <string name="nfccard_field_uid_hint">e.g. D5:9D:A0:47</string>
+    <string name="nfccard_field_sak_label">SAK emulation mode</string>
+    <string name="nfccard_field_atqa">ATQA (Hex, optional)</string>
+    <string name="nfccard_field_atqa_hint">e.g. 0x0004</string>
+    <string name="nfccard_sak_mifare_1k">0x08 (MIFARE 1K)</string>
+    <string name="nfccard_sak_default">0x20 (Default HCE)</string>
+    <string name="nfccard_sak_combo">0x28 (Combo)</string>
+    <string name="nfccard_err_name_empty">Enter a card name</string>
+    <string name="nfccard_err_uid_invalid">Enter a valid 4, 7, or 10-byte hex UID (e.g. D5:9D:A0:47)</string>
+    <string name="nfccard_err_uid_duplicate">A card with this UID is already saved</string>
+    <string name="nfccard_msg_activated">Activated %1$s (%2$s)</string>
+    <string name="nfccard_msg_restored">Restored default random UID</string>
+    <string name="nfccard_msg_saved">Saved %1$s</string>
+    <string name="nfccard_msg_deleted">Deleted %1$s</string>
+    <string name="nfccard_msg_apply_failed">Failed to update NFC controller: %1$s</string>
+    <string name="nfccard_msg_init_timeout">init did not confirm NFC transit config write. Verify init.bianca_nfccard.rc is installed.</string>
+    <string name="nfccard_msg_nfc_toggle_failed">Failed to restart NFC adapter. Please toggle NFC off and on manually.</string>
+    <string name="nfccard_info_title">Compatibility notes</string>
+    <string name="nfccard_info_body">Supports unencrypted 13.56 MHz ISO 14443-A UID emulation on NXP NFC controllers (e.g. SN100/SN220). 125 kHz LF RFID cards and encrypted cards (DESFire / protected sectors) cannot be emulated. Keep the screen on when tapping the reader, and restore default UID when finished.</string>
+    <string name="nfccard_tile_applying">Applying…</string>
+    <string name="nfccard_tile_default">Default UID</string>
+    <string name="nfccard_tile_no_cards">Tap to add card</string>
+</resources>

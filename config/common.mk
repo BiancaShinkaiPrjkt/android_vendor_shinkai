@@ -138,4 +138,5 @@ endif
 
 # BiancaTools
 PRODUCT_PACKAGES += \
-    BiancaEthernet
+    BiancaEthernet \
+    BiancaNfcCard
