@@ -117,9 +117,10 @@ PRODUCT_PACKAGES += \
     AppLocker \
     AxSandbox
 
-# NFC Access Card
+# BiancaTools (NFC Access Card, Mock Location, Ethernet)
 PRODUCT_PACKAGES += \
     BiancaNfcCard \
+    BiancaMockLocation \
     BiancaEthernet
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
