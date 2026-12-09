@@ -117,6 +117,11 @@ PRODUCT_PACKAGES += \
     AppLocker \
     AxSandbox
 
+# NFC Access Card
+PRODUCT_PACKAGES += \
+    BiancaNfcCard \
+    BiancaEthernet
+
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     AppLocker
 
@@ -136,7 +141,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 endif
 endif
 
-# BiancaTools
+# Vanadium Browser
 PRODUCT_PACKAGES += \
-    BiancaEthernet \
-    BiancaNfcCard
+    TrichromeChrome

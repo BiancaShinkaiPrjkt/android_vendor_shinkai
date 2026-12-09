@@ -250,7 +250,7 @@
         <item>launcher/ENABLE_SEARCH_HAPTIC_HINT=true</item>
         <item>launcher/ENABLE_SETTINGS_OSE_CUSTOMIZATIONS=true</item>
         <item>launcher/ENABLE_SMARTSPACE_ENHANCED=true</item>
-        <item>launcher/enable_web_suggest_on_default_browser=true</item>
+        <item>launcher/enable_web_suggest_on_default_browser=false</item>
         <item>launcher/ENABLE_WIDGETS_PICKER_AIAI_SEARCH=true</item>
         <item>launcher/GBOARD_UPDATE_ENTER_KEY=true</item>
         <item>launcher/INVOKE_OMNI_LPH=true</item>
@@ -393,5 +393,9 @@
         <item>device_personalization_services/WallpaperEffects__use_gpu=true</item>
         <item>device_personalization_services/WallpaperEffects__use_tpu=false</item>
     </string-array>
+    <!-- Default browser (keep Chrome default alongside prebuilt Vanadium) -->
+    <string name="config_defaultBrowser" translatable="false">com.android.chrome</string>
+    <!-- Default search engine role holder (keep Google App for Pixel Launcher QSB) -->
+    <string name="config_defaultSearchEngine" translatable="false">com.google.android.googlequicksearchbox</string>
 </resources>
 
