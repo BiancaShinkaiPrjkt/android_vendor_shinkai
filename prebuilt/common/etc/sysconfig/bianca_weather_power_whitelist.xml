@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- Exempt Pixel Weather, Android System Intelligence (Smartspace/At a Glance),
+         Google App, and Pixel Launcher from Doze so hourly Weather cards stay fresh. -->
+    <allow-in-power-save package="com.google.android.apps.weather" />
+    <allow-in-power-save package="com.google.android.as" />
+    <allow-in-power-save package="com.google.android.googlequicksearchbox" />
+    <allow-in-power-save package="com.google.android.apps.nexuslauncher" />
+</config>
