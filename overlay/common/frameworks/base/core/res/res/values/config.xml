@@ -395,7 +395,5 @@
     </string-array>
     <!-- Default browser (keep Chrome default alongside prebuilt Vanadium) -->
     <string name="config_defaultBrowser" translatable="false">com.android.chrome</string>
-    <!-- Default search engine role holder (keep Google App for Pixel Launcher QSB) -->
-    <string name="config_defaultSearchEngine" translatable="false">com.google.android.googlequicksearchbox</string>
 </resources>
 
