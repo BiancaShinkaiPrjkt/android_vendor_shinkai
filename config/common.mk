@@ -20,9 +20,15 @@ endif
 
 # Charger
 WITH_LINEAGE_CHARGER := false
+WITH_CUSTOM_CHARGER ?= true
+ifneq ($(WITH_CUSTOM_CHARGER),false)
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/custom/charger
+
 PRODUCT_PACKAGES += \
     custom_charger_animation \
     custom_charger_animation_vendor
+endif
 
 # Enable Material Design 3 Expressive
 PRODUCT_PRODUCT_PROPERTIES += is_expressive_design_enabled=true

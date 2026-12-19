@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+soong_namespace {
+}
+
 prebuilt_etc {
     name: "charger_battery_scale",
     filename: "battery_scale.png",
