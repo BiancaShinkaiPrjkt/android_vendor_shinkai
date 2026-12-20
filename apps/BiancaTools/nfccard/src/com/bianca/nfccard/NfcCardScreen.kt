@@ -325,7 +325,7 @@ private fun ActiveEmulationCard(
                             Icon(
                                 Icons.Rounded.Nfc,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                tint = MaterialTheme.colorScheme.onPrimary,
                             )
                         }
                     }
@@ -508,7 +508,11 @@ private fun SavedCardRow(
                     Text(
                         text = "${card.tagType} · SAK ${card.sakHex} · ATQA ${card.atqaHex}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = if (isActive) {
+                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                     )
                 }
                 if (isActive) {
@@ -519,7 +523,7 @@ private fun SavedCardRow(
                         Text(
                             text = stringResource(R.string.nfccard_badge_active),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         )
                     }
