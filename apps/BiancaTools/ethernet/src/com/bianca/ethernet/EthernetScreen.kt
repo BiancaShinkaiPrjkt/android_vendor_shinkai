@@ -50,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.bianca.tools.ui.components.BiancaFooter
 import com.bianca.tools.ui.components.BiancaMainSwitchCard
 import com.bianca.tools.ui.components.SettingsSectionCard
 import com.bianca.tools.ui.components.SettingsToggleRow
@@ -90,7 +91,6 @@ fun EthernetScreen(
 
     BiancaMainSwitchCard(
         title = stringResource(R.string.ethernet_enable_title),
-        subtitle = stringResource(R.string.ethernet_enable_summary),
         checked = state.ethernetEnabled,
         onCheckedChange = { controller.setEthernetEnabled(it) },
     )
@@ -106,6 +106,7 @@ fun EthernetScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        BiancaFooter(text = stringResource(R.string.ethernet_enable_summary))
         return
     }
 
@@ -152,6 +153,7 @@ fun EthernetScreen(
         gateway = selectedIface.link.gateway,
         onNotify = ::showMsg,
     )
+    BiancaFooter(text = stringResource(R.string.ethernet_enable_summary))
 }
 
 @Composable
