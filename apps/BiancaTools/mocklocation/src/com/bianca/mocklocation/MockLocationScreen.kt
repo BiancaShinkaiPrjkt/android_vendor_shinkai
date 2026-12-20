@@ -72,6 +72,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.android.settingslib.spa.framework.theme.SettingsShape
+import com.bianca.tools.ui.components.BiancaExpressiveSwitch
 import com.bianca.tools.ui.components.SettingsSectionCard
 import com.bianca.tools.ui.components.SettingsToggleRow
 import kotlinx.coroutines.Dispatchers
@@ -302,28 +304,21 @@ private fun StatusBannerCard(
     val containerColor = if (isMocking) {
         MaterialTheme.colorScheme.primaryContainer
     } else {
-        MaterialTheme.colorScheme.surfaceContainerLow
+        MaterialTheme.colorScheme.surfaceBright
     }
     val contentColor = if (isMocking) {
-        MaterialTheme.colorScheme.onSecondaryContainer
+        MaterialTheme.colorScheme.onPrimaryContainer
     } else {
         MaterialTheme.colorScheme.onSurface
     }
-    val shape = RoundedCornerShape(24.dp)
+    val shape = SettingsShape.CornerLarge2
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .border(
-                BorderStroke(
-                    0.8.dp,
-                    if (isMocking) MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-                    else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
-                ),
-                shape,
-            ),
+            .clip(shape),
         shape = shape,
         color = containerColor,
+        contentColor = contentColor,
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -931,7 +926,7 @@ private fun HideMockAppPickerDialog(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.clickable { showSystem = !showSystem },
                     ) {
-                        Switch(checked = showSystem, onCheckedChange = { showSystem = it })
+                        BiancaExpressiveSwitch(checked = showSystem, onCheckedChange = { showSystem = it })
                         Spacer(Modifier.size(6.dp))
                         Text(stringResource(R.string.hide_show_system_apps), style = MaterialTheme.typography.bodySmall)
                     }

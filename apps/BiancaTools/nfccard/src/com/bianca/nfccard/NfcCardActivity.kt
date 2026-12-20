@@ -8,6 +8,7 @@ package com.bianca.nfccard
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Nfc
 import androidx.compose.material3.SnackbarHostState
@@ -17,6 +18,7 @@ import com.bianca.tools.ui.BiancaToolsScaffold
 class NfcCardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         NfcCardEngine.refreshState(this)
         setContent {
             val snackbarHostState = remember { SnackbarHostState() }

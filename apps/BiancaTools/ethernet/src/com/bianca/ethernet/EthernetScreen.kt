@@ -50,6 +50,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.bianca.tools.ui.components.BiancaMainSwitchCard
 import com.bianca.tools.ui.components.SettingsSectionCard
 import com.bianca.tools.ui.components.SettingsToggleRow
 import kotlinx.coroutines.Dispatchers
@@ -87,14 +88,12 @@ fun EthernetScreen(
         return
     }
 
-    SettingsSectionCard(title = stringResource(R.string.ethernet_title)) {
-        SettingsToggleRow(
-            title = stringResource(R.string.ethernet_enable_title),
-            subtitle = stringResource(R.string.ethernet_enable_summary),
-            checked = state.ethernetEnabled,
-            onCheckedChange = { controller.setEthernetEnabled(it) },
-        )
-    }
+    BiancaMainSwitchCard(
+        title = stringResource(R.string.ethernet_enable_title),
+        subtitle = stringResource(R.string.ethernet_enable_summary),
+        checked = state.ethernetEnabled,
+        onCheckedChange = { controller.setEthernetEnabled(it) },
+    )
 
     if (selectedIface == null) {
         SettingsSectionCard(
@@ -103,7 +102,7 @@ fun EthernetScreen(
         ) {
             Text(
                 text = stringResource(R.string.ethernet_plug_hint),
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

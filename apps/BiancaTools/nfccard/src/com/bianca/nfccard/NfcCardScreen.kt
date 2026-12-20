@@ -358,12 +358,11 @@ private fun ActiveEmulationCard(
         } else {
             Text(
                 text = stringResource(R.string.nfccard_status_default),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Medium,
+                style = MaterialTheme.typography.titleMedium,
             )
             Text(
                 text = stringResource(R.string.nfccard_status_default_summary),
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -555,7 +554,7 @@ private fun CompatibilityInfoCard() {
     SettingsSectionCard(title = stringResource(R.string.nfccard_info_title)) {
         Text(
             text = stringResource(R.string.nfccard_info_body),
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
