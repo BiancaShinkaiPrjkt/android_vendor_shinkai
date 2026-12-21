@@ -21,6 +21,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -55,6 +56,9 @@ import kotlin.math.sinh
 import kotlin.math.tan
 
 private const val TILE_PX = 256.0
+private const val MIN_ZOOM = 3
+private const val MAX_NATIVE_ZOOM = 19
+private const val MAX_ZOOM = 21
 
 @Composable
 fun OsmMapView(
@@ -66,6 +70,7 @@ fun OsmMapView(
     accuracyMeters: Float = 5f,
     favorites: List<FavoriteLocation> = emptyList(),
     onSelectCoordinates: (Double, Double) -> Unit,
+    onCenterRealGps: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -95,12 +100,16 @@ fun OsmMapView(
         val minTy = floor((centerWorldY - halfH) / TILE_PX).toInt().coerceIn(0, n.toInt() - 1)
         val maxTy = floor((centerWorldY + halfH) / TILE_PX).toInt().coerceIn(0, n.toInt() - 1)
         val total = n.toInt()
+        val tileZoom = zoom.coerceAtMost(MAX_NATIVE_ZOOM)
+        val overZoomScale = 1 shl (zoom - tileZoom)
         for (tx in minTx..maxTx) {
             val wrappedX = ((tx % total) + total) % total
             for (ty in minTy..maxTy) {
-                if (OsmTileStore.getCachedTile(zoom, wrappedX, ty) == null) {
+                val srcTx = wrappedX / overZoomScale
+                val srcTy = ty / overZoomScale
+                if (OsmTileStore.getCachedTile(tileZoom, srcTx, srcTy) == null) {
                     launch {
-                        val bmp = OsmTileStore.loadTile(context, zoom, wrappedX, ty)
+                        val bmp = OsmTileStore.loadTile(context, tileZoom, srcTx, srcTy)
                         if (bmp != null) tileTick++
                     }
                 }
@@ -142,10 +151,10 @@ fun OsmMapView(
                         if (zoomChange != 1f) {
                             pinchAccum *= zoomChange
                             if (pinchAccum >= 1.35f) {
-                                zoom = (zoom + 1).coerceAtMost(18)
+                                zoom = (zoom + 1).coerceAtMost(MAX_ZOOM)
                                 pinchAccum = 1f
                             } else if (pinchAccum <= 0.72f) {
-                                zoom = (zoom - 1).coerceAtLeast(3)
+                                zoom = (zoom - 1).coerceAtLeast(MIN_ZOOM)
                                 pinchAccum = 1f
                             }
                         }
@@ -165,18 +174,36 @@ fun OsmMapView(
             val minTy = floor((cY - h / 2.0) / TILE_PX).toInt().coerceIn(0, total - 1)
             val maxTy = floor((cY + h / 2.0) / TILE_PX).toInt().coerceIn(0, total - 1)
 
+            val tileZoom = zoom.coerceAtMost(MAX_NATIVE_ZOOM)
+            val overZoomScale = 1 shl (zoom - tileZoom)
             for (tx in minTx..maxTx) {
                 val wrappedX = ((tx % total) + total) % total
                 for (ty in minTy..maxTy) {
                     val left = (tx * TILE_PX - cX + w / 2.0).roundToInt()
                     val top = (ty * TILE_PX - cY + h / 2.0).roundToInt()
-                    val bmp = OsmTileStore.getCachedTile(zoom, wrappedX, ty)
+                    val srcTx = wrappedX / overZoomScale
+                    val srcTy = ty / overZoomScale
+                    val bmp = OsmTileStore.getCachedTile(tileZoom, srcTx, srcTy)
                     if (bmp != null) {
-                        drawImage(
-                            image = bmp,
-                            dstOffset = IntOffset(left, top),
-                            dstSize = IntSize(TILE_PX.toInt(), TILE_PX.toInt()),
-                        )
+                        if (overZoomScale == 1) {
+                            drawImage(
+                                image = bmp,
+                                dstOffset = IntOffset(left, top),
+                                dstSize = IntSize(TILE_PX.toInt(), TILE_PX.toInt()),
+                            )
+                        } else {
+                            val subW = (bmp.width / overZoomScale).coerceAtLeast(1)
+                            val subH = (bmp.height / overZoomScale).coerceAtLeast(1)
+                            val srcX = (wrappedX % overZoomScale) * subW
+                            val srcY = (ty % overZoomScale) * subH
+                            drawImage(
+                                image = bmp,
+                                srcOffset = IntOffset(srcX, srcY),
+                                srcSize = IntSize(subW, subH),
+                                dstOffset = IntOffset(left, top),
+                                dstSize = IntSize(TILE_PX.toInt(), TILE_PX.toInt()),
+                            )
+                        }
                     } else {
                         drawRect(
                             color = gridColor,
@@ -228,23 +255,38 @@ fun OsmMapView(
                 modifier = Modifier.padding(4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
+                val neutralBtnColors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                )
+                val gpsBtnColors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
                 FilledTonalIconButton(
-                    onClick = { zoom = (zoom + 1).coerceAtMost(18) },
+                    onClick = { zoom = (zoom + 1).coerceAtMost(MAX_ZOOM) },
+                    colors = neutralBtnColors,
                     modifier = Modifier.size(36.dp),
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                 }
                 FilledTonalIconButton(
-                    onClick = { zoom = (zoom - 1).coerceAtLeast(3) },
+                    onClick = { zoom = (zoom - 1).coerceAtLeast(MIN_ZOOM) },
+                    colors = neutralBtnColors,
                     modifier = Modifier.size(36.dp),
                 ) {
                     Icon(Icons.Rounded.Remove, contentDescription = null, modifier = Modifier.size(18.dp))
                 }
                 FilledTonalIconButton(
                     onClick = {
-                        centerLat = selectedLat
-                        centerLon = selectedLon
+                        if (isMocking) {
+                            centerLat = liveLat
+                            centerLon = liveLon
+                        } else {
+                            onCenterRealGps()
+                        }
                     },
+                    colors = gpsBtnColors,
                     modifier = Modifier.size(36.dp),
                 ) {
                     Icon(Icons.Rounded.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))

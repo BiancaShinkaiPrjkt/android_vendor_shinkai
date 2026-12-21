@@ -7,7 +7,11 @@ package com.bianca.mocklocation
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.location.Location
 import android.location.LocationManager
+import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -44,6 +48,8 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -100,9 +106,100 @@ fun MockLocationScreen(snackbarHostState: SnackbarHostState) {
     var showAddFavDialog by remember { mutableStateOf(false) }
     var editingFav by remember { mutableStateOf<FavoriteLocation?>(null) }
     var showAppPickerDialog by remember { mutableStateOf(false) }
+    var fetchingRealGps by remember { mutableStateOf(false) }
 
     fun showMsg(msg: String) {
         scope.launch { snackbarHostState.showSnackbar(msg) }
+    }
+
+    fun centerOnRealGps() {
+        val lm = context.getSystemService(LocationManager::class.java)
+        if (lm == null) {
+            showMsg(context.getString(R.string.err_real_gps_unavailable))
+            return
+        }
+        val providers = listOf(
+            LocationManager.FUSED_PROVIDER,
+            LocationManager.NETWORK_PROVIDER,
+            LocationManager.GPS_PROVIDER,
+            LocationManager.PASSIVE_PROVIDER,
+        )
+        val cached = providers.mapNotNull { provider ->
+            runCatching { lm.getLastKnownLocation(provider) }.getOrNull()
+        }.filter { !it.isMock }.maxByOrNull { it.time }
+        if (cached != null) {
+            MockLocationEngine.updateCoordinates(
+                context,
+                cached.latitude,
+                cached.longitude,
+                cached.altitude,
+            )
+            return
+        }
+        if (fetchingRealGps) return
+        fetchingRealGps = true
+        val queryProviders = listOf(
+            LocationManager.FUSED_PROVIDER,
+            LocationManager.NETWORK_PROVIDER,
+            LocationManager.GPS_PROVIDER,
+        ).filter { p -> runCatching { lm.isProviderEnabled(p) }.getOrDefault(false) }
+        if (queryProviders.isEmpty()) {
+            fetchingRealGps = false
+            showMsg(context.getString(R.string.err_real_gps_unavailable))
+            return
+        }
+        val handler = Handler(Looper.getMainLooper())
+        val signals = mutableListOf<CancellationSignal>()
+        var settled = false
+        var remaining = queryProviders.size
+        val timeoutRunnable = Runnable {
+            if (!settled) {
+                settled = true
+                signals.forEach { runCatching { it.cancel() } }
+                fetchingRealGps = false
+                showMsg(context.getString(R.string.err_real_gps_unavailable))
+            }
+        }
+        handler.postDelayed(timeoutRunnable, 5_000L)
+        queryProviders.forEach { provider ->
+            val signal = CancellationSignal()
+            signals.add(signal)
+            val started = runCatching {
+                lm.getCurrentLocation(provider, signal, context.mainExecutor) { loc: Location? ->
+                    if (settled) return@getCurrentLocation
+                    if (loc != null && !loc.isMock) {
+                        settled = true
+                        handler.removeCallbacks(timeoutRunnable)
+                        signals.forEach { runCatching { it.cancel() } }
+                        fetchingRealGps = false
+                        MockLocationEngine.updateCoordinates(
+                            context,
+                            loc.latitude,
+                            loc.longitude,
+                            loc.altitude,
+                        )
+                    } else {
+                        remaining--
+                        if (remaining <= 0) {
+                            settled = true
+                            handler.removeCallbacks(timeoutRunnable)
+                            fetchingRealGps = false
+                            showMsg(context.getString(R.string.err_real_gps_unavailable))
+                        }
+                    }
+                }
+                true
+            }.getOrDefault(false)
+            if (!started) {
+                remaining--
+                if (remaining <= 0 && !settled) {
+                    settled = true
+                    handler.removeCallbacks(timeoutRunnable)
+                    fetchingRealGps = false
+                    showMsg(context.getString(R.string.err_real_gps_unavailable))
+                }
+            }
+        }
     }
 
     StatusBannerCard(
@@ -136,7 +233,7 @@ fun MockLocationScreen(snackbarHostState: SnackbarHostState) {
                     .clickable { selectedTab = tab },
                 shape = RoundedCornerShape(50),
                 color = if (active) {
-                    MaterialTheme.colorScheme.secondaryContainer
+                    MaterialTheme.colorScheme.primaryContainer
                 } else {
                     MaterialTheme.colorScheme.surfaceBright
                 },
@@ -150,7 +247,7 @@ fun MockLocationScreen(snackbarHostState: SnackbarHostState) {
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
                         color = if (active) {
-                            MaterialTheme.colorScheme.onSecondaryContainer
+                            MaterialTheme.colorScheme.onPrimaryContainer
                         } else {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         },
@@ -174,26 +271,7 @@ fun MockLocationScreen(snackbarHostState: SnackbarHostState) {
                     MockLocationEngine.updateCoordinates(context, lat, lon)
                 },
                 onSaveFavorite = { showAddFavDialog = true },
-                onCenterRealGps = {
-                    val lm = context.getSystemService(LocationManager::class.java)
-                    val realLoc = listOf(
-                        LocationManager.GPS_PROVIDER,
-                        LocationManager.NETWORK_PROVIDER,
-                        LocationManager.PASSIVE_PROVIDER,
-                    ).mapNotNull { provider ->
-                        runCatching { lm?.getLastKnownLocation(provider) }.getOrNull()
-                    }.filter { !it.isMock }.maxByOrNull { it.time }
-                    if (realLoc != null) {
-                        MockLocationEngine.updateCoordinates(
-                            context,
-                            realLoc.latitude,
-                            realLoc.longitude,
-                            realLoc.altitude,
-                        )
-                    } else {
-                        showMsg(context.getString(R.string.err_real_gps_unavailable))
-                    }
-                },
+                onCenterRealGps = ::centerOnRealGps,
                 onError = ::showMsg,
             )
 
@@ -342,7 +420,7 @@ private fun StatusBannerCard(
                             imageVector = Icons.Rounded.LocationOn,
                             contentDescription = null,
                             tint = if (isMocking) {
-                                MaterialTheme.colorScheme.onSecondaryContainer
+                                MaterialTheme.colorScheme.onPrimary
                             } else {
                                 MaterialTheme.colorScheme.onSecondaryContainer
                             },
@@ -443,9 +521,10 @@ private fun MapPickerSectionCard(
                 onValueChange = { searchQuery = it },
                 placeholder = { Text(stringResource(R.string.map_search_hint)) },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.weight(1f),
             )
-            FilledTonalButton(
+            FilledTonalIconButton(
                 onClick = {
                     scope.launch {
                         searching = true
@@ -460,11 +539,18 @@ private fun MapPickerSectionCard(
                     }
                 },
                 enabled = !searching && searchQuery.isNotBlank(),
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+                modifier = Modifier.size(48.dp),
             ) {
                 if (searching) {
-                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -509,6 +595,7 @@ private fun MapPickerSectionCard(
             accuracyMeters = config.accuracyMeters,
             favorites = favorites,
             onSelectCoordinates = onSelectCoordinates,
+            onCenterRealGps = onCenterRealGps,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(310.dp),
