@@ -108,6 +108,7 @@ endif
 PRODUCT_PACKAGES += \
     FrameworkOverlayCustom \
     GoogleDialerOverlayCustom \
+    ImeNavBarSpaceOverlay \
     SettingsOverlayCustom
 
 # Quick Tap
