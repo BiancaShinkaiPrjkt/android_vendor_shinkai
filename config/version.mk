@@ -1,19 +1,25 @@
-CUSTOM_PLATFORM_VERSION := 17.2
+SHINKAI_BUILD_DATE := $(shell date -u +%Y%m%d-%H%M)
 
-CUSTOM_VERSION := $(CUSTOM_BUILD)-$(CUSTOM_PLATFORM_VERSION)
-CUSTOM_VERSION_PROP := seventeen
+SHINKAI_PLATFORM_VERSION := septendecim-qpr2
 
-# PixelOS Platform Version
-# {CUSTOM_BUILD_DATE} is expanded at build.prop generation time from BUILD_DATETIME_FILE
-# so product config stays stable across builds and avoids Soong/Kati regeneration.
+SHINKAI_VERSION := $(CUSTOM_BUILD)-$(SHINKAI_PLATFORM_VERSION)-$(SHINKAI_BUILD_DATE)
+SHINKAI_VERSION_PROP := seventeen-qpr2
+
+# Additional Flags
+PERF_ANIM_OVERRIDE ?= false
+
+# Shinkai Platform Version
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.custom.build.date={CUSTOM_BUILD_DATE} \
+    ro.shinkai.build.date=$(SHINKAI_BUILD_DATE) \
     ro.custom.device=$(CUSTOM_BUILD) \
-    ro.custom.version=PixelOS_$(CUSTOM_VERSION)-{CUSTOM_BUILD_DATE} \
-    net.pixelos.version=$(CUSTOM_VERSION_PROP)
+    ro.shinkai.maintainer=$(SHINKAI_MAINTAINER) \
+    ro.shinkai.version=$(SHINKAI_PLATFORM_VERSION)-$(CUSTOM_BUILD)-$(SHINKAI_BUILD_DATE) \
+    net.shinkai.version=$(SHINKAI_VERSION_PROP)
 
 # Updater
-ifeq ($(IS_OFFICIAL),true)
-    PRODUCT_PRODUCT_PROPERTIES += \
-        net.pixelos.build_type=ci
-endif
+PRODUCT_PRODUCT_PROPERTIES += \
+    net.shinkai.build_type=ci
+
+# Anim Override
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.activity_anim_perf_override=$(PERF_ANIM_OVERRIDE)

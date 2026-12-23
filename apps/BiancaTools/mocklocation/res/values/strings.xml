@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Bianca Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_title">Bianca Mock Location</string>
+    <string name="mock_location_title">Mock Location</string>
+    <string name="mock_location_summary">Spoof GPS coordinates and hide mock status from apps</string>
+
+    <string name="tab_map">Map</string>
+    <string name="tab_coords_favorites">Coords</string>
+    <string name="tab_hide_mock">Hide Mock</string>
+
+    <string name="status_active">Mocking active</string>
+    <string name="status_inactive">Mocking inactive</string>
+    <string name="status_start">Start</string>
+    <string name="status_stop">Stop</string>
+    <string name="status_coords">%1$.6f, %2$.6f</string>
+
+    <string name="map_title">Location &amp; map</string>
+    <string name="map_subtitle">Tap or drag the OpenStreetMap canvas, or search a place</string>
+    <string name="map_search_hint">Search place or address</string>
+    <string name="map_search_action">Search</string>
+    <string name="map_use_current">Center on GPS</string>
+    <string name="map_save_favorite">Save favorite</string>
+    <string name="map_apply_coords">Apply coordinates</string>
+    <string name="field_lat">Latitude</string>
+    <string name="field_lon">Longitude</string>
+    <string name="field_alt">Altitude (m)</string>
+    <string name="field_acc">Accuracy (m)</string>
+
+    <string name="motion_title">Motion simulation</string>
+    <string name="motion_subtitle">Simulate realistic GPS drift or slow walking</string>
+    <string name="motion_static">Static</string>
+    <string name="motion_drift">Natural drift</string>
+    <string name="motion_walk">Slow walk</string>
+    <string name="motion_interval">Update interval: %1$d ms</string>
+    <string name="motion_drift_radius">Drift radius: %1$d m</string>
+    <string name="motion_walk_radius">Walk radius: %1$d m</string>
+    <string name="motion_walk_speed">Walk speed: %1$.1f m/s</string>
+
+    <string name="fav_title">Favorites</string>
+    <string name="fav_empty">No saved favorite locations yet</string>
+    <string name="fav_dialog_title">Save favorite location</string>
+    <string name="fav_name_hint">e.g. Home, Office, Tokyo Station</string>
+    <string name="fav_save">Save</string>
+    <string name="fav_cancel">Cancel</string>
+    <string name="fav_delete">Delete</string>
+
+    <string name="hide_section_title">Hide mock location</string>
+    <string name="hide_section_summary">Strip mock flags and mock app-op checks in system_server</string>
+    <string name="hide_enable_title">Enable hide mock location</string>
+    <string name="hide_enable_summary">Strip mock flags and mock app-op checks natively in Bianca framework</string>
+    <string name="hide_scope_title">Hide scope</string>
+    <string name="hide_scope_selected">Selected apps</string>
+    <string name="hide_scope_all">All apps</string>
+    <string name="hide_scope_selected_notice">Selected apps receive sanitized locations (including via Google Play Services WorkSource attribution) and MODE_ERRORED on OP_MOCK_LOCATION checks.</string>
+    <string name="hide_scope_all_notice">Mock location flags and mock app-op checks are hidden from all user apps (system_server internals keep real flags).</string>
+    <string name="hide_apps_title">Target apps (%1$d selected)</string>
+    <string name="hide_apps_summary">Choose which apps should see spoofed coordinates as real GPS</string>
+    <string name="hide_clear_selection">Clear all</string>
+    <string name="hide_search_apps">Search apps or package name</string>
+    <string name="hide_show_system_apps">Show system apps</string>
+    <string name="hide_loading_apps">Loading installed apps…</string>
+
+    <string name="notif_channel_name">Mock Location</string>
+    <string name="notif_title">Mock location active</string>
+    <string name="notif_text_coords">%1$.5f, %2$.5f</string>
+    <string name="notif_text_named">%1$s (%2$.5f, %3$.5f)</string>
+    <string name="notif_action_stop">Stop</string>
+
+    <string name="tile_subtitle_off">Off</string>
+    <string name="tile_subtitle_unconfigured">Tap to pick location</string>
+    <string name="err_invalid_coords">Enter valid latitude (-90..90) and longitude (-180..180)</string>
+    <string name="err_real_gps_unavailable">Real GPS fix unavailable</string>
+    <string name="err_search_failed">Search failed</string>
+    <string name="err_no_results">No matching places found</string>
+</resources>

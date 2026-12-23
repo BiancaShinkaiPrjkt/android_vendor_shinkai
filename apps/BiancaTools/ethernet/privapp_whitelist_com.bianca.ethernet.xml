@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Bianca Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <privapp-permissions package="com.bianca.ethernet">
+        <permission name="android.permission.MANAGE_ETHERNET_NETWORKS" />
+        <permission name="android.permission.NETWORK_SETTINGS" />
+    </privapp-permissions>
+</permissions>

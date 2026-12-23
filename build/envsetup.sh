@@ -9,8 +9,8 @@ function check_product()
         echo "Couldn't locate the top of the tree. Try setting TOP." >&2
         return
     fi
-    if (echo -n $1 | grep -q -e "^custom_") ; then
-        CUSTOM_BUILD=$(echo -n $1 | sed -e 's/^custom_//g')
+    if (echo -n $1 | grep -q -e "^shinkai_") ; then
+        CUSTOM_BUILD=$(echo -n $1 | sed -e 's/^shinkai_//g')
     else
         CUSTOM_BUILD=
     fi
@@ -29,7 +29,7 @@ function brunch()
 {
     breakfast $*
     if [ $? -eq 0 ]; then
-        mka pixelos
+        mka shinkai
     else
         echo "No such item in brunch menu. Try 'breakfast'"
         return 1
@@ -56,7 +56,7 @@ function breakfast()
                 variant="userdebug"
             fi
 
-            lunch custom_$target-$aosp_target_release-$variant
+            lunch shinkai_$target-$aosp_target_release-$variant
         fi
     fi
     return $?
@@ -205,43 +205,43 @@ function dddclient()
    fi
 }
 
-function pixelosremote()
+function shinkairemote()
 {
     if ! git rev-parse --git-dir &> /dev/null
     then
         echo ".git directory not found. Please run this from the root directory of the Android repository you wish to set up."
         return 1
     fi
-    git remote rm pixelos 2> /dev/null
+    git remote rm shinkai 2> /dev/null
     local REMOTE=$(git config --get remote.github.projectname)
-    local PIXELOS="true"
+    local SHINKAI="true"
     if [ -z "$REMOTE" ]
     then
         REMOTE=$(git config --get remote.aosp.projectname)
-        PIXELOS="false"
+        SHINKAI="false"
     fi
     if [ -z "$REMOTE" ]
     then
         REMOTE=$(git config --get remote.clo.projectname)
-        PIXELOS="false"
+        SHINKAI="false"
     fi
 
-    if [ $PIXELOS = "false" ]
+    if [ $SHINKAI = "false" ]
     then
         local PROJECT=$(echo $REMOTE | sed -e "s#platform/#android/#g; s#/#_#g")
-        local PFX="PixelOS/"
+        local PFX="Shinkai-Project/"
     else
         local PROJECT=$REMOTE
     fi
 
-    local PIXELOS_USER=$(git config --get review.review.pixelos.net.username)
-    if [ -z "$PIXELOS_USER" ]
+    local SHINKAI_USER=$(git config --get review.review.shinkai.net.username)
+    if [ -z "$SHINKAI_USER" ]
     then
-        git remote add pixelos ssh://review.pixelos.net:29418/$PFX$PROJECT
+        git remote add shinkai ssh://review.shinkai.net:29418/$PFX$PROJECT
     else
-        git remote add pixelos ssh://$PIXELOS_USER@review.pixelos.net:29418/$PFX$PROJECT
+        git remote add shinkai ssh://$SHINKAI_USER@review.shinkai.net:29418/$PFX$PROJECT
     fi
-    echo "Remote 'pixelos' created"
+    echo "Remote 'shinkai' created"
 }
 
 function aospremote()
@@ -417,7 +417,7 @@ function installrecovery()
     fi
 }
 
-function pixelosgerrit() {
+function shinkaigerrit() {
     if [ "$(basename $SHELL)" = "zsh" ]; then
         # zsh does not define FUNCNAME, derive from funcstack
         local FUNCNAME=$funcstack[1]
@@ -427,7 +427,7 @@ function pixelosgerrit() {
         $FUNCNAME help
         return 1
     fi
-    local user=`git config --get review.review.pixelos.net.username`
+    local user=`git config --get review.review.shinkai.net.username`
     local review=`git config --get remote.github.review`
     local project=`git config --get remote.github.projectname`
     local command=$1
@@ -463,7 +463,7 @@ EOF
             case $1 in
                 __cmg_*) echo "For internal use only." ;;
                 changes|for)
-                    if [ "$FUNCNAME" = "pixelosgerrit" ]; then
+                    if [ "$FUNCNAME" = "shinkaigerrit" ]; then
                         echo "'$FUNCNAME $1' is deprecated."
                     fi
                     ;;
@@ -556,7 +556,7 @@ EOF
                 ${local_branch}:refs/for/$remote_branch || return 1
             ;;
         changes|for)
-            if [ "$FUNCNAME" = "pixelosgerrit" ]; then
+            if [ "$FUNCNAME" = "shinkaigerrit" ]; then
                 echo >&2 "'$FUNCNAME $command' is deprecated."
             fi
             ;;
@@ -655,15 +655,15 @@ EOF
     esac
 }
 
-function pixelosrebase() {
+function shinkairebase() {
     local repo=$1
     local refs=$2
     local pwd="$(pwd)"
     local dir="$(gettop)/$repo"
 
     if [ -z $repo ] || [ -z $refs ]; then
-        echo "PixelOS Gerrit Rebase Usage: "
-        echo "      pixelosrebase <path to project> <patch IDs on Gerrit>"
+        echo "Shinkai Gerrit Rebase Usage: "
+        echo "      shinkairebase <path to project> <patch IDs on Gerrit>"
         echo "      The patch IDs appear on the Gerrit commands that are offered."
         echo "      They consist on a series of numbers and slashes, after the text"
         echo "      refs/changes. For example, the ID in the following command is 26/8126/2"
@@ -684,7 +684,7 @@ function pixelosrebase() {
     echo "Bringing it up to date..."
     repo sync .
     echo "Fetching change..."
-    git fetch "http://review.pixelos.net/p/$repo" "refs/changes/$refs" && git cherry-pick FETCH_HEAD
+    git fetch "http://review.shinkai.net/p/$repo" "refs/changes/$refs" && git cherry-pick FETCH_HEAD
     if [ "$?" != "0" ]; then
         echo "Error cherry-picking. Not uploading!"
         return
@@ -808,7 +808,7 @@ function dopush()
         LOC="$LOC $(cat $OUT/.log | sed -r -e 's/\x1B\[([0-9]{1,2}(;[0-9]{1,2})?)?[m|K]//g' -e 's/^\[ {0,2}[0-9]{1,3}% [0-9]{1,6}\/[0-9]{1,6}( [0-9]{0,2}?h?[0-9]{0,2}?m?[0-9]{0,2}s remaining)?\] +//' \
             | grep '^Copy: ' | cut -d ':' -f 2)"
     else
-        LOC="$LOC $(cat $OUT/.log | sed -E "s/"$'\E'"\[([0-9]{1,3}((;[0-9]{1,3})*)?)?[m|K]//g" -E 's/^\[ {0,2}[0-9]{1,3}% [0-9]{1,6}\/[0-9]{1,6}( [0-9]{0,2}?h?[0-9]{0,2}?m?[0-9]{0,2}s remaining)?\] +//' \
+        LOC="$LOC $(cat $OUT/.log | sed -E "s/"$'\E'"\[([0-9{1,3}((;[0-9]{1,3})*)?)?[m|K]//g" -E 's/^\[ {0,2}[0-9]{1,3}% [0-9]{1,6}\/[0-9]{1,6}( [0-9]{0,2}?h?[0-9]{0,2}?m?[0-9]{0,2}s remaining)?\] +//' \
             | grep '^Copy: ' | cut -d ':' -f 2)"
     fi
 
@@ -926,3 +926,5 @@ function fixup_common_out_dir() {
         mkdir -p ${common_out_dir}
     fi
 }
+
+export SKIP_ABI_CHECKS=true

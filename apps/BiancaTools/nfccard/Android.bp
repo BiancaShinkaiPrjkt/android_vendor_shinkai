@@ -1,0 +1,71 @@
+//
+// SPDX-FileCopyrightText: 2026 Bianca Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app {
+    name: "BiancaNfcCard",
+    manifest: "AndroidManifest.xml",
+
+    srcs: [
+        "src/**/*.kt",
+    ],
+    resource_dirs: ["res"],
+
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+    min_sdk_version: "36",
+
+    optimize: {
+        enabled: true,
+        shrink_resources: true,
+    },
+
+    static_libs: [
+        "SpaLib",
+        "BiancaToolsCommon",
+        "androidx.activity_activity-compose",
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "com.google.android.material_material",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "kotlinx-coroutines-core",
+        "kotlinx-coroutines-android",
+    ],
+
+    kotlincflags: [
+        "-Xjvm-default=all",
+        "-opt-in=kotlin.RequiresOptIn",
+        "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+    ],
+
+    required: [
+        "privapp_whitelist_com.bianca.nfccard",
+        "init.bianca_nfccard.rc",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp_whitelist_com.bianca.nfccard",
+    system_ext_specific: true,
+    sub_dir: "permissions",
+    src: "privapp_whitelist_com.bianca.nfccard.xml",
+    filename_from_src: true,
+}
+
+prebuilt_etc {
+    name: "init.bianca_nfccard.rc",
+    system_ext_specific: true,
+    sub_dir: "init",
+    src: "init.bianca_nfccard.rc",
+    filename_from_src: true,
+}
