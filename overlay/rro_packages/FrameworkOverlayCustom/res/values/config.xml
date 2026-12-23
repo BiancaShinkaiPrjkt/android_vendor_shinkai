@@ -25,7 +25,4 @@
 
     <!-- The help URL about the App Lock feature. -->
     <string name="config_appLockHelpLink" translatable="false">https://support.google.com/android?p=app_lock</string>
-
-    <!-- Default GitHub repository for the Pixel fingerprint catalog, as owner/name. -->
-    <string name="config_pifCatalogRepo" translatable="false">PixelOS-External/pixel_catalog</string>
 </resources>
